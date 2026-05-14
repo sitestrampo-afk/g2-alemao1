@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atendimento Institucional</title>
+  <style>
+    :root {
+      --bg: #eef3f8;
+      --surface: #ffffff;
+      --surface-alt: #f7f9fc;
+      --text: #1f2937;
+      --muted: #5b6472;
+      --line: #d8e1ea;
+      --primary: #163a5f;
+      --primary-soft: #e8f0f8;
+      --footer: #0f2135;
+      --shadow: 0 18px 45px rgba(15, 33, 53, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(180deg, rgba(22, 58, 95, 0.06), rgba(22, 58, 95, 0)),
+        var(--bg);
+    }
+
+    .topbar {
+      height: 6px;
+      background: linear-gradient(90deg, #163a5f 0%, #2d5f91 100%);
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 56px 0 36px;
+    }
+
+    .hero-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(260px, 0.9fr);
+      gap: 28px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 44px;
+    }
+
+    .label {
+      display: inline-block;
+      margin-bottom: 18px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 700px;
+      margin-bottom: 18px;
+      color: var(--primary);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      line-height: 1.1;
+      font-weight: 700;
+    }
+
+    .lead {
+      max-width: 720px;
+      margin-bottom: 28px;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-alt);
+    }
+
+    .card h2 {
+      margin-bottom: 12px;
+      color: var(--primary);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.65;
+    }
+
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #163a5f 0%, #214d7a 100%);
+      color: #ffffff;
+    }
+
+    .side-panel h2 {
+      margin-bottom: 14px;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+
+    .side-panel p {
+      color: rgba(255, 255, 255, 0.84);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .side-note {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 14px;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .footer {
+      padding: 0 0 40px;
+    }
+
+    .footer-box {
+      background: var(--footer);
+      border-radius: 18px;
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-box h2 {
+      margin-bottom: 18px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .footer-box address {
+      font-style: normal;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 900px) {
+      .hero-panel {
+        grid-template-columns: 1fr;
+        padding: 28px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 24px, 1120px);
+      }
+
+      .hero {
+        padding: 28px 0 24px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .lead {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"></div>
+
+  <main class="hero">
+    <div class="container">
+      <section class="hero-panel">
+        <div>
+          <span class="label">Atendimento Institucional</span>
+          <h1>Estrutura institucional com apresenta&ccedil;&atilde;o clara e visual profissional.</h1>
+          <p class="lead">
+            P&aacute;gina institucional desenvolvida com foco em credibilidade, leitura objetiva e
+            apresenta&ccedil;&atilde;o corporativa. O layout prioriza organiza&ccedil;&atilde;o visual,
+            sobriedade e boa experi&ecirc;ncia em desktop e celular.
+          </p>
+
+          <div class="features">
+            <article class="card">
+              <h2>Apresenta&ccedil;&atilde;o institucional</h2>
+              <p>
+                Estrutura adequada para expor informa&ccedil;&otilde;es da empresa com linguagem
+                visual s&oacute;bria, refor&ccedil;ando presen&ccedil;a, seriedade e organiza&ccedil;&atilde;o.
+              </p>
+            </article>
+
+            <article class="card">
+              <h2>Leitura simples e objetiva</h2>
+              <p>
+                Conte&uacute;do distribu&iacute;do com hierarquia visual clara, facilitando a leitura
+                e transmitindo uma imagem mais profissional para visitantes e parceiros.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div>
+            <h2>Presen&ccedil;a digital mais s&oacute;lida</h2>
+            <p>
+              O design foi simplificado para evitar apar&ecirc;ncia gen&eacute;rica e aproximar a p&aacute;gina
+              de um padr&atilde;o institucional mais confi&aacute;vel.
+            </p>
+          </div>
+
+          <div class="side-note">
+            Layout responsivo com tipografia Arial, contraste equilibrado e composi&ccedil;&atilde;o adequada
+            para uso institucional.
+          </div>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <section class="footer-box">
+        <h2>Informa&ccedil;&otilde;es cadastrais</h2>
+        <address>
+          CNPJ: 01.219.102/0001-65<br>
+          RODOVIA IMIGRANTES, S/N<br>
+          KM 04 BOX 09<br>
+          DIST INDUSTRIAL<br>
+          CUIAB&Aacute; - MT<br>
+          78058-719<br>
+          Brasil
+        </address>
+      </section>
+    </div>
+  </footer>
+</body>
+</html>
