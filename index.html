@@ -1,1414 +1,1176 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rápido Molas e Freios</title>
-  <style>
-    :root {
-      --bg: #f4f0ea;
-      --surface: #ffffff;
-      --surface-soft: #f8f6f2;
-      --text: #0d2d3a;
-      --muted: #5f6d75;
-      --line: rgba(13, 45, 58, 0.12);
-      --primary: #ff5a1f;
-      --primary-dark: #d94712;
-      --secondary: #0c3440;
-      --secondary-soft: #103f4c;
-      --accent: #ffc14d;
-      --shadow: 0 20px 50px rgba(12, 52, 64, 0.12);
-      --radius-lg: 28px;
-      --radius-md: 20px;
-      --radius-sm: 14px;
-      --container: min(1180px, calc(100% - 32px));
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at top left, rgba(255, 90, 31, 0.12), transparent 28%),
-        linear-gradient(180deg, #f7f2ea 0%, #f6f7f8 32%, #eef2f4 100%);
-      line-height: 1.5;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      display: block;
-      max-width: 100%;
-    }
-
-    .container {
-      width: var(--container);
-      margin: 0 auto;
-    }
-
-    .topbar {
-      background: var(--secondary);
-      color: rgba(255, 255, 255, 0.88);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .topbar-inner,
-    .navbar,
-    .hero,
-    .section-grid,
-    .process,
-    .fleet,
-    .faq,
-    .cta,
-    .footer-grid {
-      width: var(--container);
-      margin: 0 auto;
-    }
-
-    .topbar-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px 24px;
-      padding: 12px 0;
-      font-size: 14px;
-    }
-
-    .topbar-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      list-style: none;
-    }
-
-    .topbar-list li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .navbar-wrap {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      backdrop-filter: blur(12px);
-      background: rgba(255, 248, 242, 0.9);
-      border-bottom: 1px solid rgba(13, 45, 58, 0.08);
-    }
-
-    .navbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 18px 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-badge {
-      display: grid;
-      place-items: center;
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, var(--primary), #ff824d);
-      color: #fff;
-      font-size: 28px;
-      box-shadow: 0 14px 24px rgba(255, 90, 31, 0.28);
-    }
-
-    .brand strong {
-      display: block;
-      font-size: 1.2rem;
-      letter-spacing: 0.02em;
-    }
-
-    .brand span {
-      display: block;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-      list-style: none;
-      font-weight: 600;
-    }
-
-    .nav-links a:hover,
-    .nav-links a:focus-visible {
-      color: var(--primary);
-    }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 24px;
-      border-radius: 999px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      box-shadow: 0 14px 22px rgba(255, 90, 31, 0.2);
-    }
-
-    .nav-cta:hover,
-    .nav-cta:focus-visible {
-      background: var(--primary-dark);
-    }
-
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
-      align-items: center;
-      gap: 40px;
-      padding: 48px 0 34px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 18px;
-      color: var(--primary);
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before,
-    .eyebrow::after {
-      content: "";
-      width: 42px;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--primary));
-    }
-
-    .eyebrow::after {
-      background: linear-gradient(90deg, var(--primary), transparent);
-    }
-
-    .hero-copy h1 {
-      max-width: 700px;
-      margin-bottom: 18px;
-      font-size: clamp(2.7rem, 5vw, 5.2rem);
-      line-height: 0.98;
-      letter-spacing: -0.04em;
-    }
-
-    .hero-copy h1 .highlight {
-      color: var(--primary);
-    }
-
-    .hero-copy p {
-      max-width: 640px;
-      margin-bottom: 28px;
-      color: var(--muted);
-      font-size: 1.08rem;
-      line-height: 1.8;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 30px;
-    }
-
-    .btn-primary,
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 56px;
-      padding: 0 24px;
-      border-radius: 999px;
-      font-weight: 700;
-      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 18px 30px rgba(255, 90, 31, 0.26);
-    }
-
-    .btn-primary:hover,
-    .btn-primary:focus-visible,
-    .btn-secondary:hover,
-    .btn-secondary:focus-visible,
-    .nav-cta:hover,
-    .nav-cta:focus-visible {
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      border: 1px solid var(--line);
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--secondary);
-    }
-
-    .hero-metrics {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      max-width: 720px;
-    }
-
-    .metric {
-      padding: 18px 20px;
-      border: 1px solid rgba(13, 45, 58, 0.08);
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.75);
-      box-shadow: var(--shadow);
-    }
-
-    .metric strong {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--secondary);
-      font-size: 1.55rem;
-    }
-
-    .metric span {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .hero-visual {
-      position: relative;
-      min-height: 620px;
-      border-radius: 40px;
-      overflow: hidden;
-      background:
-        linear-gradient(145deg, rgba(12, 52, 64, 0.94) 0%, rgba(10, 39, 48, 0.98) 64%),
-        var(--secondary);
-      box-shadow: 0 30px 60px rgba(12, 52, 64, 0.22);
-      isolation: isolate;
-    }
-
-    .hero-visual::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.08), transparent 16%),
-        radial-gradient(circle at 82% 18%, rgba(255, 90, 31, 0.16), transparent 18%),
-        repeating-linear-gradient(
-          115deg,
-          transparent 0 64px,
-          rgba(255, 90, 31, 0.06) 64px 88px
-        );
-      z-index: -2;
-    }
-
-    .hero-visual::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        radial-gradient(rgba(255, 255, 255, 0.05) 1.2px, transparent 1.2px);
-      background-size: 22px 22px;
-      opacity: 0.45;
-      z-index: -1;
-    }
-
-    .floating-tag {
-      position: absolute;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 18px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #fff;
-      font-weight: 700;
-      backdrop-filter: blur(8px);
-    }
-
-    .floating-tag.top {
-      top: 32px;
-      right: 28px;
-    }
-
-    .floating-tag.mid {
-      top: 126px;
-      left: 28px;
-    }
-
-    .truck-photo {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 86%;
-      height: 82%;
-      object-fit: cover;
-      object-position: center;
-      clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
-      filter: drop-shadow(0 28px 40px rgba(0, 0, 0, 0.34));
-    }
-
-    .overlay-card {
-      position: absolute;
-      left: 30px;
-      bottom: 30px;
-      max-width: 280px;
-      padding: 24px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #fff;
-      backdrop-filter: blur(14px);
-    }
-
-    .overlay-card strong {
-      display: block;
-      margin-bottom: 10px;
-      font-size: 1.25rem;
-    }
-
-    .overlay-card p {
-      color: rgba(255, 255, 255, 0.82);
-      font-size: 0.95rem;
-      line-height: 1.7;
-    }
-
-    .section {
-      padding: 42px 0;
-    }
-
-    .section-header {
-      max-width: 720px;
-      margin-bottom: 28px;
-    }
-
-    .section-header h2 {
-      margin-bottom: 14px;
-      font-size: clamp(2rem, 3.8vw, 3.4rem);
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-    }
-
-    .section-header h2 .highlight {
-      color: var(--primary);
-    }
-
-    .section-header p {
-      color: var(--muted);
-      font-size: 1.04rem;
-      line-height: 1.8;
-    }
-
-    .section-grid {
-      display: grid;
-      grid-template-columns: minmax(320px, 0.95fr) minmax(0, 1.05fr);
-      gap: 34px;
-      align-items: center;
-    }
-
-    .stack-visual {
-      position: relative;
-      min-height: 560px;
-    }
-
-    .photo-main,
-    .photo-secondary {
-      position: absolute;
-      overflow: hidden;
-      border-radius: 36px;
-      box-shadow: var(--shadow);
-    }
-
-    .photo-main {
-      top: 0;
-      left: 0;
-      width: 62%;
-      height: 70%;
-    }
-
-    .photo-secondary {
-      right: 0;
-      bottom: 0;
-      width: 64%;
-      height: 50%;
-    }
-
-    .photo-main img,
-    .photo-secondary img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .experience {
-      position: absolute;
-      top: 44px;
-      right: 24px;
-      width: 220px;
-      padding: 26px 24px;
-      border-radius: 28px;
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 22px 40px rgba(255, 90, 31, 0.28);
-    }
-
-    .experience strong {
-      display: block;
-      margin-bottom: 10px;
-      font-size: 3rem;
-      line-height: 1;
-    }
-
-    .seal {
-      position: absolute;
-      left: 14px;
-      bottom: 10px;
-      width: 150px;
-      aspect-ratio: 1;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      border: 12px solid var(--primary);
-      background: var(--secondary);
-      color: #fff;
-      text-align: center;
-      font-weight: 700;
-      box-shadow: var(--shadow);
-    }
-
-    .about-content .service-points {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin: 28px 0;
-    }
-
-    .point {
-      display: flex;
-      gap: 14px;
-      padding: 18px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid var(--line);
-    }
-
-    .point-icon {
-      flex: 0 0 52px;
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      display: grid;
-      place-items: center;
-      background: rgba(255, 90, 31, 0.12);
-      color: var(--primary);
-      font-size: 1.45rem;
-    }
-
-    .point h3 {
-      margin-bottom: 6px;
-      font-size: 1.08rem;
-    }
-
-    .point p {
-      color: var(--muted);
-      font-size: 0.96rem;
-      line-height: 1.65;
-    }
-
-    .checklist {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px 22px;
-      list-style: none;
-      color: var(--secondary);
-      font-weight: 600;
-    }
-
-    .checklist li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .checklist li::before {
-      content: "●";
-      color: var(--primary);
-      font-size: 0.9rem;
-    }
-
-    .cards-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .service-card {
-      padding: 28px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-    }
-
-    .service-card .service-icon {
-      width: 66px;
-      height: 66px;
-      display: grid;
-      place-items: center;
-      margin-bottom: 18px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, var(--primary), #ff8a57);
-      color: #fff;
-      font-size: 1.8rem;
-    }
-
-    .service-card h3 {
-      margin-bottom: 12px;
-      font-size: 1.2rem;
-    }
-
-    .service-card p {
-      margin-bottom: 14px;
-      color: var(--muted);
-      line-height: 1.75;
-    }
-
-    .service-card span {
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    .process-wrap {
-      padding: 72px 0;
-      background:
-        radial-gradient(circle at center, rgba(12, 52, 64, 0.04), transparent 40%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.92));
-    }
-
-    .process {
-      text-align: center;
-    }
-
-    .process .section-header {
-      margin: 0 auto 38px;
-    }
-
-    .process-line {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .process-line::before {
-      content: "";
-      position: absolute;
-      top: 52px;
-      left: 11%;
-      right: 11%;
-      height: 4px;
-      background: linear-gradient(90deg, var(--primary), #ff7d4f);
-      z-index: 0;
-    }
-
-    .step {
-      position: relative;
-      z-index: 1;
-      padding: 0 12px;
-    }
-
-    .step-badge {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 22px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--primary), #ff8657);
-      color: #fff;
-      font-size: 2rem;
-      box-shadow: 0 18px 28px rgba(255, 90, 31, 0.24);
-      border: 10px solid #fff;
-    }
-
-    .step-number {
-      position: absolute;
-      top: 0;
-      right: calc(50% - 58px);
-      width: 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--secondary);
-      color: #fff;
-      font-weight: 800;
-    }
-
-    .step h3 {
-      margin-bottom: 10px;
-      font-size: 1.18rem;
-    }
-
-    .step p {
-      color: var(--muted);
-      line-height: 1.75;
-    }
-
-    .fleet {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
-      padding: 18px 0 42px;
-    }
-
-    .fleet-card {
-      overflow: hidden;
-      border-radius: 22px;
-      background: #fff;
-      border: 1px solid var(--line);
-      box-shadow: var(--shadow);
-    }
-
-    .fleet-card img {
-      width: 100%;
-      height: 280px;
-      object-fit: cover;
-    }
-
-    .fleet-content {
-      padding: 22px 22px 26px;
-    }
-
-    .fleet-content h3 {
-      margin-bottom: 8px;
-      font-size: 1.22rem;
-    }
-
-    .fleet-content p {
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    .faq {
-      display: grid;
-      grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
-      gap: 28px;
-      align-items: start;
-      padding: 26px 0 54px;
-    }
-
-    .faq-visual {
-      position: relative;
-      min-height: 520px;
-      border-radius: 32px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .faq-visual img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .faq-badge {
-      position: absolute;
-      right: 24px;
-      bottom: 24px;
-      width: 170px;
-      padding: 20px;
-      border-radius: 24px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 239, 231, 0.92));
-      color: var(--secondary);
-      box-shadow: 0 14px 26px rgba(12, 52, 64, 0.18);
-      text-align: center;
-    }
-
-    .faq-badge strong {
-      display: block;
-      color: var(--primary);
-      font-size: 2.6rem;
-      line-height: 1;
-    }
-
-    .faq-list {
-      display: grid;
-      gap: 16px;
-    }
-
-    details.faq-item {
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: rgba(255, 255, 255, 0.86);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    details.faq-item[open] {
-      background: #fff;
-    }
-
-    .faq-item summary {
-      list-style: none;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 24px 26px;
-      font-size: 1.12rem;
-      font-weight: 700;
-    }
-
-    .faq-item summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .faq-toggle {
-      flex: 0 0 42px;
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-size: 1.2rem;
-    }
-
-    .faq-answer {
-      padding: 0 26px 24px;
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    .cta-wrap {
-      padding-bottom: 44px;
-    }
-
-    .cta {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 24px;
-      align-items: center;
-      padding: 36px;
-      border-radius: 34px;
-      background:
-        linear-gradient(135deg, rgba(255, 90, 31, 0.96), rgba(255, 122, 77, 0.92)),
-        var(--primary);
-      color: #fff;
-      box-shadow: 0 26px 44px rgba(255, 90, 31, 0.24);
-    }
-
-    .cta h2 {
-      margin-bottom: 10px;
-      font-size: clamp(1.9rem, 3.2vw, 3rem);
-      line-height: 1.05;
-    }
-
-    .cta p {
-      max-width: 700px;
-      color: rgba(255, 255, 255, 0.9);
-      line-height: 1.8;
-    }
-
-    .cta .btn-secondary {
-      border-color: rgba(255, 255, 255, 0.24);
-      background: rgba(12, 52, 64, 0.18);
-      color: #fff;
-    }
-
-    .footer {
-      padding: 0 0 40px;
-    }
-
-    .footer-box {
-      border-radius: 28px;
-      overflow: hidden;
-      background: var(--secondary);
-      box-shadow: 0 24px 50px rgba(12, 52, 64, 0.22);
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.95fr) minmax(280px, 0.75fr);
-      gap: 28px;
-      padding: 36px;
-    }
-
-    .footer-brand strong {
-      display: block;
-      margin-bottom: 10px;
-      color: #fff;
-      font-size: 1.45rem;
-    }
-
-    .footer-brand p {
-      color: rgba(255, 255, 255, 0.76);
-      line-height: 1.8;
-    }
-
-    .footer-box h2 {
-      margin-bottom: 16px;
-      color: #fff;
-      font-size: 0.95rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .footer-box address,
-    .footer-list {
-      color: rgba(255, 255, 255, 0.8);
-      font-style: normal;
-      line-height: 1.85;
-    }
-
-    .footer-list {
-      list-style: none;
-    }
-
-    @media (max-width: 1100px) {
-      .hero,
-      .section-grid,
-      .faq,
-      .footer-grid,
-      .cta {
-        grid-template-columns: 1fr;
-      }
-
-      .cards-3,
-      .fleet {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .process-line {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 26px;
-      }
-
-      .process-line::before {
-        display: none;
-      }
-
-      .hero-visual {
-        min-height: 540px;
-      }
-    }
-
-    @media (max-width: 820px) {
-      .navbar {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .hero-metrics,
-      .about-content .service-points,
-      .checklist {
-        grid-template-columns: 1fr;
-      }
-
-      .truck-photo {
-        width: 100%;
-        height: 70%;
-        clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
-      }
-
-      .stack-visual {
-        min-height: 500px;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .topbar-inner,
-      .nav-links,
-      .hero-actions {
-        gap: 12px;
-      }
-
-      .hero {
-        padding-top: 30px;
-      }
-
-      .hero-copy h1 {
-        font-size: 2.4rem;
-      }
-
-      .hero-visual {
-        min-height: 460px;
-        border-radius: 28px;
-      }
-
-      .floating-tag,
-      .experience {
-        transform: scale(0.92);
-        transform-origin: top left;
-      }
-
-      .overlay-card {
-        left: 18px;
-        right: 18px;
-        max-width: none;
-      }
-
-      .cards-3,
-      .fleet,
-      .process-line {
-        grid-template-columns: 1fr;
-      }
-
-      .photo-main {
-        width: 78%;
-      }
-
-      .photo-secondary {
-        width: 72%;
-        height: 42%;
-      }
-
-      .seal {
-        width: 118px;
-        border-width: 8px;
-        font-size: 0.86rem;
-      }
-
-      .faq-visual {
-        min-height: 380px;
-      }
-
-      .footer-grid,
-      .cta,
-      .footer-box {
-        padding-left: 0;
-        padding-right: 0;
-      }
-
-      .footer-grid {
-        padding: 28px 24px;
-      }
-
-      .cta {
-        padding: 28px 24px;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atendimento</title>
+    <style>
+         :root {
+            --bg: #f7f9fc;
+            --bg-soft: #eef3fa;
+            --panel: #111722;
+            --panel-2: #0b1220;
+            --line: rgba(8, 19, 36, 0.1);
+            --line-strong: rgba(47, 109, 246, 0.28);
+            --text: #081324;
+            --muted: #5f6f86;
+            --blue: #2f6df6;
+            --blue-soft: #79a9ff;
+            --white: #ffffff;
+            --shadow: 0 24px 50px rgba(17, 33, 59, 0.12);
+            --container: min(1180px, calc(100% - 40px));
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top left, rgba(47, 109, 246, 0.1), transparent 24%), radial-gradient(circle at top right, rgba(121, 169, 255, 0.08), transparent 20%), linear-gradient(180deg, #ffffff 0%, #f6f8fc 40%, #eef3fa 100%);
+            line-height: 1.6;
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        img {
+            display: block;
+            max-width: 100%;
+        }
+        
+        .container {
+            width: var(--container);
+            margin: 0 auto;
+        }
+        
+        .topbar {
+            border-bottom: 1px solid var(--line);
+            background: var(--white);
+        }
+        
+        .topbar .container {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 12px 0;
+            color: var(--muted);
+            font-size: 0.86rem;
+            flex-wrap: wrap;
+        }
+        
+        .topbar-list {
+            display: flex;
+            gap: 18px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--line);
+        }
+        
+        .navbar {
+            width: var(--container);
+            margin: 0 auto;
+            min-height: 96px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+        
+        .brand-mark {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .brand-icon {
+            width: 52px;
+            height: 52px;
+            border: 1px solid var(--line-strong);
+            display: grid;
+            place-items: center;
+            color: var(--blue-soft);
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            background: linear-gradient(145deg, rgba(47, 109, 246, 0.14), rgba(255, 255, 255, 0.02));
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+        }
+        
+        .brand-copy strong,
+        .footer-brand strong {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+        
+        .brand-copy strong {
+            color: var(--text);
+        }
+        
+        .footer-brand strong {
+            color: var(--white);
+        }
+        
+        .brand-copy span {
+            display: block;
+            color: var(--muted);
+            font-size: 0.78rem;
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 34px;
+            list-style: none;
+            color: #23344d;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a:focus-visible,
+        .footer-links a:hover,
+        .footer-links a:focus-visible {
+            color: var(--blue-soft);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 54px;
+            padding: 0 28px;
+            border: 1px solid transparent;
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            transition: 0.22s ease;
+        }
+        
+        .btn:hover,
+        .btn:focus-visible {
+            transform: translateY(-2px);
+        }
+        
+        .btn-primary {
+            background: var(--blue);
+            color: var(--white);
+            box-shadow: 0 20px 40px rgba(47, 109, 246, 0.32);
+        }
+        
+        .btn-secondary {
+            border-color: rgba(8, 19, 36, 0.12);
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.92);
+        }
+        
+        .hero {
+            position: relative;
+            min-height: calc(100vh - 140px);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--line);
+        }
+        
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.76) 35%, rgba(10, 20, 38, 0.7) 100%), url("https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80") center/cover;
+            transform: scale(1.03);
+        }
+        
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 0, rgba(255, 255, 255, 0.04) 40%, rgba(10, 20, 38, 0.42) 100%);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            width: var(--container);
+            padding: 92px 0 110px;
+            text-align: center;
+        }
+        
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 42px;
+            padding: 0 24px;
+            margin-bottom: 28px;
+            border: 1px solid var(--line-strong);
+            color: var(--blue-soft);
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            font-size: 0.76rem;
+            background: rgba(255, 255, 255, 0.78);
+        }
+        
+        .hero h1,
+        .section-title {
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: 0.02em;
+            color: var(--text);
+        }
+        
+        .hero h1 {
+            max-width: 980px;
+            margin: 0 auto 24px;
+            font-size: clamp(3.2rem, 7vw, 6.8rem);
+        }
+        
+        .hero h1 .accent,
+        .section-title .accent,
+        .footer-brand strong span {
+            color: var(--blue-soft);
+        }
+        
+        .hero p {
+            max-width: 800px;
+            margin: 0 auto 38px;
+            color: #2b3d57;
+            font-size: clamp(1rem, 2vw, 1.28rem);
+            line-height: 1.9;
+        }
+        
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+        
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+        
+        .stat-card {
+            padding: 24px;
+            text-align: left;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(240, 245, 252, 0.96));
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+        }
+        
+        .stat-card strong {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 2rem;
+            color: var(--blue-soft);
+        }
+        
+        .stat-card span {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+        
+        .partners,
+        .section,
+        .security,
+        .cta,
+        footer {
+            border-bottom: 1px solid var(--line);
+        }
+        
+        .section-light,
+        .partners.section-light,
+        .cta.section-light,
+        footer.section-light {
+            background: var(--white);
+        }
+        
+        .section-dark,
+        .partners.section-dark,
+        .security.section-dark,
+        footer.section-dark {
+            background: linear-gradient(180deg, #09111d 0%, #050a12 100%);
+        }
+        
+        .section-blue {
+            background: linear-gradient(180deg, #10284f 0%, #0b1d39 100%);
+        }
+        
+        .section-dark .section-title,
+        .section-dark .section-kicker,
+        .section-dark .section-intro p,
+        .section-dark .about-copy p,
+        .section-dark .faq-copy p,
+        .section-dark .footer-title,
+        .section-dark .footer-brand p,
+        .section-dark .footer-links a,
+        .section-dark .contact-list li,
+        .section-blue .section-title,
+        .section-blue .section-kicker,
+        .section-blue .section-intro p,
+        .section-blue .cta-copy p,
+        .section-blue .about-copy p {
+            color: var(--white);
+        }
+        
+        .section-dark .section-kicker,
+        .section-blue .section-kicker,
+        .section-dark .footer-bottom,
+        .section-blue .footer-bottom {
+            opacity: 0.78;
+        }
+        
+        .section-dark .service-card,
+        .section-dark .differential-card,
+        .section-blue .service-card,
+        .section-blue .differential-card,
+        .section-blue .timeline-item,
+        .section-dark .partner-item {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(10, 18, 31, 0.92));
+            border-color: rgba(255, 255, 255, 0.08);
+            color: var(--white);
+        }
+        
+        .section-dark .service-card p,
+        .section-dark .differential-card p,
+        .section-blue .service-card p,
+        .section-blue .differential-card p,
+        .section-blue .timeline-item p,
+        .section-dark .partner-item {
+            color: rgba(255, 255, 255, 0.78);
+        }
+        
+        .section-blue .timeline-item h3,
+        .section-dark .service-card h3,
+        .section-dark .differential-card h3,
+        .section-blue .service-card h3,
+        .section-blue .differential-card h3 {
+            color: var(--white);
+        }
+        
+        .partners .container,
+        .section .container,
+        .security .container,
+        .cta .container,
+        footer .container {
+            padding: 96px 0;
+        }
+        
+        .section-intro {
+            max-width: 800px;
+            margin: 0 auto 56px;
+            text-align: center;
+        }
+        
+        .section-kicker {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: var(--muted);
+            letter-spacing: 0.32em;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+        }
+        
+        .section-title {
+            margin-bottom: 18px;
+            font-size: clamp(2.3rem, 5vw, 4.4rem);
+        }
+        
+        .section-intro p,
+        .about-copy p,
+        .security-copy p,
+        .cta-copy p,
+        .footer-brand p,
+        .footer-links a,
+        .contact-list li,
+        .timeline-item p,
+        .service-card p,
+        .differential-card p {
+            color: var(--muted);
+        }
+        
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 16px;
+            align-items: center;
+        }
+        
+        .partner-item {
+            min-height: 92px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.96);
+            color: #22324a;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .partner-item:hover,
+        .partner-item:focus-visible {
+            transform: translateY(-3px);
+            border-color: rgba(47, 109, 246, 0.32);
+            box-shadow: 0 16px 32px rgba(17, 33, 59, 0.18);
+        }
+        
+        .services-grid,
+        .differentials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 28px;
+        }
+        
+        .service-card,
+        .differential-card {
+            padding: 40px;
+            border: 1px solid var(--line);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(243, 247, 252, 0.98));
+            box-shadow: var(--shadow);
+        }
+        
+        .service-icon,
+        .differential-icon {
+            width: 58px;
+            height: 58px;
+            margin-bottom: 26px;
+            border: 1px solid var(--line-strong);
+            display: grid;
+            place-items: center;
+            color: var(--blue-soft);
+            font-size: 1.5rem;
+            background: rgba(47, 109, 246, 0.08);
+        }
+        
+        .service-card h3,
+        .differential-card h3,
+        .timeline-item h3,
+        .about-panel h3 {
+            margin-bottom: 14px;
+            font-size: 1.8rem;
+            color: var(--text);
+        }
+        
+        .service-card p,
+        .differential-card p {
+            line-height: 1.9;
+            font-size: 0.98rem;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: minmax(300px, 0.92fr) minmax(0, 1.08fr);
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .about-visual {
+            min-height: 620px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(180deg, rgba(5, 7, 11, 0.06), rgba(5, 7, 11, 0.72)), url("https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=1200&q=80") center/cover;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-panel {
+            position: absolute;
+            left: 28px;
+            right: 28px;
+            bottom: 28px;
+            padding: 28px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(10px);
+        }
+        
+        .about-panel span {
+            display: block;
+            color: var(--blue-soft);
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-size: 0.76rem;
+            margin-bottom: 12px;
+        }
+        
+        .about-copy .section-title,
+        .faq-copy .section-title,
+        .security-copy .section-title,
+        .cta-copy .section-title {
+            font-size: clamp(2.2rem, 4vw, 3.7rem);
+            line-height: 1.04;
+        }
+        
+        .about-copy p {
+            margin-bottom: 18px;
+            line-height: 1.9;
+        }
+        
+        .about-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 28px;
+            list-style: none;
+        }
+        
+        .about-list li {
+            padding: 18px 20px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.98);
+            color: #18304d;
+            font-weight: 600;
+        }
+        
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+        
+        .timeline-item {
+            padding: 34px 28px;
+            border-top: 2px solid var(--blue);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(242, 247, 252, 0.98));
+            box-shadow: var(--shadow);
+        }
+        
+        .timeline-step {
+            display: inline-block;
+            margin-bottom: 16px;
+            color: var(--blue-soft);
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+        }
+        
+        .faq-layout {
+            display: grid;
+            grid-template-columns: minmax(300px, 0.9fr) minmax(0, 1.1fr);
+            gap: 36px;
+            align-items: start;
+        }
+        
+        .faq-copy {
+            position: sticky;
+            top: 132px;
+        }
+        
+        .faq-box {
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.98);
+            margin-bottom: 16px;
+        }
+        
+        .faq-box summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 24px 26px;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            color: var(--text);
+            font-weight: 700;
+        }
+        
+        .faq-box summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        .faq-box p {
+            padding: 0 26px 24px;
+            color: var(--muted);
+            line-height: 1.85;
+        }
+        
+        .security .container {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+            gap: 36px;
+            align-items: center;
+        }
+        
+        .security-badges {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-top: 26px;
+        }
+        
+        .security-badges span {
+            min-height: 46px;
+            display: inline-flex;
+            align-items: center;
+            padding: 0 18px;
+            border: 1px solid var(--line-strong);
+            color: var(--blue-soft);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+        
+        .security-panel {
+            padding: 34px;
+            border: 1px solid var(--line);
+            background: linear-gradient(160deg, rgba(47, 109, 246, 0.1), rgba(255, 255, 255, 0.94)), var(--white);
+            box-shadow: var(--shadow);
+        }
+        
+        .security-panel ul {
+            list-style: none;
+            display: grid;
+            gap: 18px;
+            color: #18304d;
+            font-weight: 600;
+        }
+        
+        .security-panel li {
+            padding: 18px 20px;
+            border: 1px solid rgba(8, 19, 36, 0.08);
+            background: rgba(255, 255, 255, 0.82);
+        }
+        
+        .cta .container {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: 24px;
+            align-items: center;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) repeat(3, minmax(180px, 0.6fr));
+            gap: 28px;
+        }
+        
+        .footer-brand p {
+            max-width: 420px;
+            margin-top: 14px;
+            line-height: 1.9;
+        }
+        
+        .footer-title {
+            margin-bottom: 18px;
+            color: #dce6f7;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+        
+        .footer-links,
+        .contact-list {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+        }
+        
+        .footer-bottom {
+            padding-top: 34px;
+            margin-top: 34px;
+            border-top: 1px solid var(--line);
+            text-align: center;
+            color: #67758c;
+            font-size: 0.82rem;
+            letter-spacing: 0.26em;
+            text-transform: uppercase;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 40;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #25d366;
+            color: #ffffff;
+            box-shadow: 0 16px 32px rgba(37, 211, 102, 0.35);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .whatsapp-float:hover,
+        .whatsapp-float:focus-visible {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 36px rgba(37, 211, 102, 0.42);
+        }
+        
+        .whatsapp-float svg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+        
+        @media (max-width: 1100px) {
+            .nav-links {
+                gap: 18px;
+                flex-wrap: wrap;
+            }
+            .partners-grid,
+            .services-grid,
+            .differentials-grid,
+            .timeline,
+            .footer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .about-grid,
+            .faq-layout,
+            .security .container,
+            .cta .container {
+                grid-template-columns: 1fr;
+            }
+            .faq-copy {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 820px) {
+            .navbar {
+                padding: 22px 0;
+                min-height: auto;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .hero-content {
+                padding: 72px 0 84px;
+            }
+            .hero-stats,
+            .about-list,
+            .partners-grid,
+            .services-grid,
+            .differentials-grid,
+            .timeline,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .partners .container,
+            .section .container,
+            .security .container,
+            .cta .container,
+            footer .container {
+                padding: 78px 0;
+            }
+        }
+        
+        @media (max-width: 560px) {
+            .topbar .container,
+            .nav-links,
+            .hero-actions {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .hero-actions {
+                align-items: stretch;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .btn {
+                width: 100%;
+            }
+            .eyebrow {
+                width: 100%;
+                padding: 12px 16px;
+                text-align: center;
+            }
+            .about-visual {
+                min-height: 480px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-  <div class="topbar">
-    <div class="topbar-inner">
-      <ul class="topbar-list">
-        <li><span>📞</span><span>+55 (65) 3027-4000</span></li>
-        <li><span>✉️</span><span>contato@rapidomolasefreios.com.br</span></li>
-        <li><span>📍</span><span>Cuiabá - MT | Base operacional e oficina</span></li>
-      </ul>
-      <ul class="topbar-list">
-        <li><span>🕒</span><span>Seg - Sáb: 06:00 às 22:00</span></li>
-      </ul>
+    <div class="topbar">
+        <div class="container">
+            <div>Atendimento comercial para negociação financeira e recuperação de ativos</div>
+        </div>
     </div>
-  </div>
 
-  <div class="navbar-wrap">
-    <nav class="navbar" aria-label="Principal">
-      <a class="brand" href="#inicio">
-        <div class="brand-badge">🚚</div>
-        <div>
-          <strong>Rápido Molas e Freios</strong>
-          <span>Mecânica pesada e suporte para frota</span>
-        </div>
-      </a>
+    <header class="header">
+        <nav class="navbar" aria-label="Principal">
+            <a class="brand-mark" href="#inicio">
+                <div class="brand-copy">
+                    <strong>Atendimento</strong>
+                </div>
+            </a>
 
-      <ul class="nav-links">
-        <li><a href="#inicio">Início</a></li>
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#processo">Processo</a></li>
-        <li><a href="#frota">Frota</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
+            <ul class="nav-links">
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#areas">Serviços</a></li>
+                <li><a href="#processo">Processo</a></li>
+                <li><a href="#duvidas">Dúvidas</a></li>
+            </ul>
 
-      <a class="nav-cta" href="#contato">Solicitar atendimento</a>
-    </nav>
-  </div>
+            <a class="btn btn-primary" href="#contato">Quero atendimento</a>
+        </nav>
+    </header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="hero-copy">
-        <span class="eyebrow">Mecânica, freios, peças e transporte rodoviário</span>
-        <h1><span class="highlight">Rápido Molas e Freios</span> com estrutura para oficina automotiva e transporte de cargas.</h1>
-        <p>
-          Estrutura criada para apresentar a Rápido Molas e Freios com foco em manutenção e reparação
-          mecânica, alinhamento e balanceamento, elétrica automotiva, funilaria, venda de peças,
-          pneumáticos e transporte rodoviário intermunicipal, interestadual e internacional.
-        </p>
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-content">
+                <h1>Tradição em negociação e <span class="accent">resultado financeiro</span>.</h1>
 
-        <div class="hero-actions">
-          <a class="btn-primary" href="#contato">Falar com a equipe</a>
-          <a class="btn-secondary" href="#servicos">Ver serviços</a>
-        </div>
-
-        <div class="hero-metrics">
-          <article class="metric">
-            <strong>24h</strong>
-            <span>Suporte operacional e atendimento técnico em demandas urgentes</span>
-          </article>
-          <article class="metric">
-            <strong>18+</strong>
-            <span>Atuação em manutenção automotiva e transporte rodoviário</span>
-          </article>
-          <article class="metric">
-            <strong>350+</strong>
-            <span>Clientes atendidos em oficina, peças, pneus e operação de carga</span>
-          </article>
-        </div>
-      </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="floating-tag top">⚙️ Mecânica, elétrica e freios</div>
-        <div class="floating-tag mid">🛣️ Transporte comum e perigoso</div>
-        <img
-          class="truck-photo"
-          src="https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1200&q=80"
-          alt="Caminhão de carga em operação"
-        >
-        <div class="overlay-card">
-          <strong>Serviços automotivos e operação rodoviária</strong>
-          <p>Equipe preparada para revisão, alinhamento, reparos, peças, pneus e apoio à operação de carga.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="sobre">
-      <div class="section-grid">
-        <div class="stack-visual" aria-hidden="true">
-          <div class="photo-main">
-            <img
-              src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=80"
-              alt="Mecânico inspecionando caminhão"
-            >
-          </div>
-          <div class="photo-secondary">
-            <img
-              src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80"
-              alt="Pátio com caminhões e containers"
-            >
-          </div>
-          <div class="experience">
-            <strong>18</strong>
-            anos de experiência em manutenção de linha pesada e suporte logístico.
-          </div>
-          <div class="seal">Atuação em oficina e campo</div>
-        </div>
-
-        <div class="about-content">
-          <div class="section-header">
-            <span class="eyebrow">Sobre nós</span>
-            <h2>Estrutura pronta para manter veículos, cargas e <span class="highlight">operações em movimento</span>.</h2>
-            <p>
-              A proposta visual segue o estilo das referências: blocos fortes, contraste alto,
-              imagens de operação pesada, destaques em laranja e azul petróleo e foco em credibilidade
-              para oficina automotiva, comércio de peças e pneus, transporte rodoviário e atendimento técnico.
-            </p>
-          </div>
-
-          <div class="service-points">
-            <article class="point">
-              <div class="point-icon">🔧</div>
-              <div>
-                <h3>Manutenção e reparação</h3>
-                <p>Mecânica, freios, suspensão, elétrica, diagnóstico, alinhamento e balanceamento.</p>
-              </div>
-            </article>
-
-            <article class="point">
-              <div class="point-icon">🚛</div>
-              <div>
-                <h3>Transporte rodoviário</h3>
-                <p>Operação de carga intermunicipal, interestadual, internacional e também produtos perigosos.</p>
-              </div>
-            </article>
-
-            <article class="point">
-              <div class="point-icon">📡</div>
-              <div>
-                <h3>Peças e acessórios</h3>
-                <p>Comércio varejista de peças novas, acessórios, pneumáticos e câmaras-de-ar.</p>
-              </div>
-            </article>
-
-            <article class="point">
-              <div class="point-icon">🧰</div>
-              <div>
-                <h3>Funilaria e elétrica</h3>
-                <p>Serviços complementares de reparação elétrica, lanternagem, funilaria e pintura.</p>
-              </div>
-            </article>
-          </div>
-
-          <ul class="checklist">
-            <li>Serviço principal em manutenção mecânica automotiva</li>
-            <li>Alinhamento, balanceamento e sistemas de freio</li>
-            <li>Venda de peças, acessórios, pneus e câmaras</li>
-            <li>Transporte rodoviário de carga comum e perigosa</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="servicos">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Serviços principais</span>
-          <h2>Oficina, peças, pneus e transporte em uma operação de <span class="highlight">alto desempenho</span>.</h2>
-          <p>
-            O conteúdo foi reorganizado para refletir a atividade principal e as secundárias informadas,
-            substituindo o institucional genérico por uma apresentação comercial aderente ao negócio.
-          </p>
-        </div>
-
-        <div class="cards-3">
-          <article class="service-card">
-            <div class="service-icon">⚙️</div>
-            <h3>Mecânica, alinhamento e elétrica</h3>
-            <p>Manutenção mecânica, reparação elétrica, alinhamento, balanceamento, freios, molas e revisão completa.</p>
-            <span>Base principal da operação automotiva</span>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon">📦</div>
-            <h3>Peças, acessórios e pneumáticos</h3>
-            <p>Comércio varejista de peças novas, acessórios automotivos, pneus e câmaras-de-ar para reposição.</p>
-            <span>Suporte direto para manutenção e reposição</span>
-          </article>
-
-          <article class="service-card">
-            <div class="service-icon">🚨</div>
-            <h3>Transporte rodoviário de cargas</h3>
-            <p>Atuação com carga comum e produtos perigosos em rotas intermunicipais, interestaduais e internacionais.</p>
-            <span>Operação logística com escopo ampliado</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="process-wrap" id="processo">
-      <div class="process">
-        <div class="section-header">
-          <span class="eyebrow">Processo de trabalho</span>
-          <h2>Fluxo simples para atender oficina, peças e <span class="highlight">transporte rodoviário</span>.</h2>
-        </div>
-
-        <div class="process-line">
-          <article class="step">
-            <div class="step-number">01</div>
-            <div class="step-badge">📞</div>
-            <h3>Primeiro contato</h3>
-            <p>Recebemos a demanda e identificamos se o atendimento envolve oficina, peças, pneus ou transporte.</p>
-          </article>
-
-          <article class="step">
-            <div class="step-number">02</div>
-            <div class="step-badge">📝</div>
-            <h3>Diagnóstico e planejamento</h3>
-            <p>Avaliamos o veículo, definimos reparos, reposição de itens, rota e exigências operacionais da carga.</p>
-          </article>
-
-          <article class="step">
-            <div class="step-number">03</div>
-            <div class="step-badge">🔩</div>
-            <h3>Execução técnica</h3>
-            <p>Executamos o serviço mecânico, elétrico, funilaria, balanceamento ou preparação logística conforme o escopo.</p>
-          </article>
-
-          <article class="step">
-            <div class="step-number">04</div>
-            <div class="step-badge">🚚</div>
-            <h3>Entrega e acompanhamento</h3>
-            <p>Entregamos o veículo, as peças ou a operação com orientação técnica e acompanhamento do atendimento.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="frota">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Equipe e operação</span>
-          <h2>Imagem forte para transmitir uma <span class="highlight">empresa completa</span>.</h2>
-          <p>
-            Os cards reforçam a leitura de oficina ativa, comercialização de peças e pneus, operação coordenada
-            e time técnico preparado para manutenção e transporte.
-          </p>
-        </div>
-      </div>
-
-      <div class="fleet">
-        <article class="fleet-card">
-          <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=80" alt="Profissional de segurança e logística">
-          <div class="fleet-content">
-            <h3>Coordenação operacional</h3>
-            <p>Controle de oficina, atendimento comercial, documentação e acompanhamento das entregas.</p>
-          </div>
-        </article>
-
-        <article class="fleet-card">
-          <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=800&q=80" alt="Técnico em manutenção pesada">
-          <div class="fleet-content">
-            <h3>Diagnóstico técnico</h3>
-            <p>Leitura de falhas, revisão mecânica, elétrica, freios, molas e geometria veicular.</p>
-          </div>
-        </article>
-
-        <article class="fleet-card">
-          <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80" alt="Equipe com tablet acompanhando operação">
-          <div class="fleet-content">
-            <h3>Monitoramento da operação</h3>
-            <p>Acompanhamento contínuo para reduzir atrasos e ampliar previsibilidade em oficina e transporte.</p>
-          </div>
-        </article>
-
-        <article class="fleet-card">
-          <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=800&q=80" alt="Motorista e operador sorrindo">
-          <div class="fleet-content">
-            <h3>Atendimento ao cliente</h3>
-            <p>Comunicação direta sobre orçamento, prazo, peças aplicadas e solução adotada em cada etapa.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <div class="faq">
-        <div>
-          <div class="section-header">
-            <span class="eyebrow">Perguntas frequentes</span>
-            <h2>Dúvidas comuns de quem precisa de <span class="highlight">oficina, peças e transporte</span>.</h2>
-            <p>
-              Também incluí uma área de perguntas com visual mais comercial para reforçar confiança e
-              antecipar dúvidas sobre manutenção, venda de peças e transporte rodoviário.
-            </p>
-          </div>
-
-          <div class="faq-visual">
-            <img src="https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1000&q=80" alt="Caminhão em manutenção">
-            <div class="faq-badge">
-              <strong>24h</strong>
-              suporte para ocorrências e atendimento operacional.
+                <div class="hero-actions">
+                    <a class="btn btn-primary" href="#contato">Falar com especialista</a>
+                    <a class="btn btn-secondary" href="#areas">Nossos serviços</a>
+                </div>
             </div>
-          </div>
-        </div>
+        </section>
 
-        <div class="faq-list">
-          <details class="faq-item" open>
-            <summary>
-              Vocês atendem emergência na estrada?
-              <span class="faq-toggle">−</span>
-            </summary>
-            <div class="faq-answer">
-              Sim. A operação pode ser organizada para apoio técnico emergencial, diagnóstico inicial e
-              direcionamento da melhor solução para reduzir o tempo parado do caminhão.
+        <section class="partners section-dark">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="section-kicker">Instituições e operações parceiras</span>
+                </div>
+
+                <div class="partners-grid">
+                    <a class="partner-item" href="https://wa.me/556530274000?text=Ol%C3%A1%2C%20desejo%20um%20atendimento%21" target="_blank" rel="noopener noreferrer">Volkswagen</a>
+                    <a class="partner-item" href="https://wa.me/556530274000?text=Ol%C3%A1%2C%20desejo%20um%20atendimento%21" target="_blank" rel="noopener noreferrer">Itaú</a>
+                    <a class="partner-item" href="https://wa.me/556530274000?text=Ol%C3%A1%2C%20desejo%20um%20atendimento%21" target="_blank" rel="noopener noreferrer">Safra</a>
+                    <a class="partner-item" href="https://wa.me/556530274000?text=Ol%C3%A1%2C%20desejo%20um%20atendimento%21" target="_blank" rel="noopener noreferrer">C6 Bank</a>
+                    <a class="partner-item" href="https://wa.me/556530274000?text=Ol%C3%A1%2C%20desejo%20um%20atendimento%21" target="_blank" rel="noopener noreferrer">Stellantis</a>
+                    <a class="partner-item" href="https://wa.me/556530274000?text=Ol%C3%A1%2C%20desejo%20um%20atendimento%21" target="_blank" rel="noopener noreferrer">Finamax</a>
+                </div>
             </div>
-          </details>
+        </section>
 
-          <details class="faq-item">
-            <summary>
-              A empresa trabalha com alinhamento, balanceamento e parte elétrica?
-              <span class="faq-toggle">+</span>
-            </summary>
-            <div class="faq-answer">
-              Sim. A empresa pode comunicar manutenção mecânica, reparação elétrica, alinhamento,
-              balanceamento, freios, molas e revisão preventiva dentro do mesmo site.
+        <section class="section section-light" id="areas">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="section-kicker">Áreas de atuação</span>
+                    <h2 class="section-title">Soluções essenciais para acelerar sua <span class="accent">regularização financeira</span>.</h2>
+                    <p>O conteúdo agora foi reposicionado para o ramo financeiro, com foco em confiança, clareza e conversão comercial.</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card">
+                        <div class="service-icon">01</div>
+                        <h3>Negociação direta</h3>
+                        <p>Mediação de acordos com abordagem estratégica para reduzir inadimplência e criar soluções viáveis de regularização.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">02</div>
+                        <h3>2ª via e atualização de boletos</h3>
+                        <p>Emissão segura de documentos para pagamento com validação dos dados e orientação objetiva ao cliente.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">03</div>
+                        <h3>Atendimento digital</h3>
+                        <p>Suporte remoto para esclarecer dúvidas, acompanhar negociações e orientar cada etapa do processo.</p>
+                    </article>
+                </div>
             </div>
-          </details>
+        </section>
 
-          <details class="faq-item">
-            <summary>
-              Vocês trabalham com peças, acessórios e pneumáticos?
-              <span class="faq-toggle">+</span>
-            </summary>
-            <div class="faq-answer">
-              Sim. A apresentação agora contempla o comércio varejista de peças novas, acessórios,
-              pneumáticos e câmaras-de-ar para veículos automotores.
+        <section class="section section-light" id="sobre">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-visual">
+                        <div class="about-panel">
+                            <span>Atuação integrada</span>
+                            <h3>Negociação, atendimento e formalização com a mesma linguagem institucional.</h3>
+                            <p>A base visual foi mantida, mas o conteúdo agora reflete o setor financeiro da referência enviada.</p>
+                        </div>
+                    </div>
+
+                    <div class="about-copy">
+                        <span class="section-kicker">Sobre a empresa</span>
+                        <h2 class="section-title">Uma base preparada para análise, mediação e <span class="accent">recuperação financeira</span>.</h2>
+                        <p>
+                            O site anterior estava orientado para outro segmento. Agora a página assume uma comunicação institucional voltada para cobrança estratégica, negociação direta e atendimento digital.
+                        </p>
+                        <p>
+                            As seções foram mantidas e adaptadas para reforçar autoridade, confiança, segurança da informação, método de atendimento e fechamento comercial no ramo financeiro.
+                        </p>
+
+                        <ul class="about-list">
+                            <li>Negociação e mediação de acordos</li>
+                            <li>Atualização de boletos e documentos</li>
+                            <li>Atendimento digital validado</li>
+                            <li>Recuperação estratégica de ativos</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
-          </details>
+        </section>
 
-          <details class="faq-item">
-            <summary>
-              O transporte inclui carga comum e produtos perigosos?
-              <span class="faq-toggle">+</span>
-            </summary>
-            <div class="faq-answer">
-              Sim. O conteúdo foi ajustado para comunicar transporte rodoviário de carga comum e também
-              transporte rodoviário de produtos perigosos.
+        <section class="section section-blue" id="processo">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="section-kicker">Fluxo de atendimento</span>
+                    <h2 class="section-title">Um processo claro para acelerar acordo e ampliar <span class="accent">segurança da decisão</span>.</h2>
+                </div>
+
+                <div class="timeline">
+                    <article class="timeline-item">
+                        <span class="timeline-step">Passo 01</span>
+                        <h3>Contato inicial</h3>
+                        <p>Recebimento da solicitação, validação cadastral e identificação do cenário financeiro do cliente.</p>
+                    </article>
+
+                    <article class="timeline-item">
+                        <span class="timeline-step">Passo 02</span>
+                        <h3>Análise do caso</h3>
+                        <p>Conferência de dados, documentos, histórico e condições disponíveis para construção da proposta.</p>
+                    </article>
+
+                    <article class="timeline-item">
+                        <span class="timeline-step">Passo 03</span>
+                        <h3>Formalização</h3>
+                        <p>Apresentação de condições, emissão de boleto, orientação de pagamento e registro do acordo.</p>
+                    </article>
+
+                    <article class="timeline-item">
+                        <span class="timeline-step">Passo 04</span>
+                        <h3>Acompanhamento</h3>
+                        <p>Monitoramento das etapas seguintes com transparência, suporte e comunicação contínua.</p>
+                    </article>
+                </div>
             </div>
-          </details>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <section class="cta-wrap" id="contato">
-      <div class="cta">
-        <div>
-          <h2>Precisa de uma apresentação forte para a Rápido Molas e Freios?</h2>
-          <p>
-            A página agora está alinhada às atividades informadas: manutenção mecânica, alinhamento,
-            elétrica, funilaria, peças, pneus e transporte rodoviário de cargas.
-          </p>
-        </div>
-        <a class="btn-secondary" href="mailto:contato@rapidomolasefreios.com.br">Solicitar proposta</a>
-      </div>
-    </section>
-  </main>
+        <section class="section section-light">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="section-kicker">Diferenciais</span>
+                    <h2 class="section-title">Mais profundidade institucional com novos <span class="accent">blocos de confiança</span>.</h2>
+                </div>
 
-  <footer class="footer">
-    <div class="container">
-      <section class="footer-box">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <h2>Apresentação institucional</h2>
-              <strong>Rápido Molas e Freios</strong>
-            <p>
-              Layout reformulado para refletir manutenção e reparação mecânica, alinhamento e balanceamento,
-              reparação elétrica, funilaria e pintura, comércio de peças e pneumáticos, além do transporte
-              rodoviário de cargas comuns e perigosas.
-            </p>
-          </div>
+                <div class="differentials-grid">
+                    <article class="differential-card">
+                        <div class="differential-icon">A</div>
+                        <h3>Leitura visual premium</h3>
+                        <p>Hero dominante, cartões maiores e uma base cromática sóbria em azul, preto e branco com leitura corporativa.</p>
+                    </article>
 
-          <div>
-            <h2>Informações cadastrais</h2>
-            <address>
-              CNPJ: 01219102000165<br>
-              RODOVIA IMIGRANTES, S/N<br>
-              KM 04 BOX 09<br>
-              DIST INDUSTRIAL<br>
-              CUIABÁ - MT<br>
-              78058-719<br>
-              Brasil
-            </address>
-          </div>
+                    <article class="differential-card">
+                        <div class="differential-icon">B</div>
+                        <h3>Tom mais institucional</h3>
+                        <p>Estrutura pensada para transmitir solidez, rigor processual e confiabilidade comercial logo nos primeiros blocos.</p>
+                    </article>
+
+                    <article class="differential-card">
+                        <div class="differential-icon">C</div>
+                        <h3>Expansão de conteúdo</h3>
+                        <p>Inclusão de parceiros, áreas de atuação, processo, diferenciais, segurança e perguntas frequentes do setor.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="section-kicker">Resultados esperados</span>
+                    <h2 class="section-title">Sessões mais claras para destacar <span class="accent">benefícios reais</span>.</h2>
+                    <p>Acrescentei um bloco branco intermediário para deixar a composição mais leve e mais próxima do estilo que você pediu agora.</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card">
+                        <div class="service-icon">01</div>
+                        <h3>Mais clareza visual</h3>
+                        <p>Fundos claros melhoram a leitura dos títulos, textos institucionais e chamadas de ação principais.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">02</div>
+                        <h3>Contraste por blocos</h3>
+                        <p>As seções escuras e azul escuro passam a funcionar como destaques pontuais, não como base do site inteiro.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon">03</div>
+                        <h3>Tom corporativo</h3>
+                        <p>A combinação branco, preto e azul mantém o caráter financeiro sem deixar a experiência pesada.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-dark">
+            <div class="container">
+                <div class="section-intro">
+                    <span class="section-kicker">Atendimento especializado</span>
+                    <h2 class="section-title">Um bloco escuro para reforçar <span class="accent">autoridade e confiança</span>.</h2>
+                    <p>Esse contraste ajuda a quebrar a página e dar mais presença aos pontos institucionais mais importantes.</p>
+                </div>
+
+                <div class="differentials-grid">
+                    <article class="differential-card">
+                        <div class="differential-icon">A</div>
+                        <h3>Equipe orientada</h3>
+                        <p>Atendimento preparado para conduzir acordos com objetividade e linguagem acessível.</p>
+                    </article>
+
+                    <article class="differential-card">
+                        <div class="differential-icon">B</div>
+                        <h3>Documentação segura</h3>
+                        <p>Processos com emissão validada, conferência de dados e apresentação institucional consistente.</p>
+                    </article>
+
+                    <article class="differential-card">
+                        <div class="differential-icon">C</div>
+                        <h3>Comunicação direta</h3>
+                        <p>Fluxo pensado para reduzir dúvida, acelerar decisão e facilitar o próximo passo do cliente.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light" id="duvidas">
+            <div class="container">
+                <div class="faq-layout">
+                    <div class="faq-copy">
+                        <span class="section-kicker">Dúvidas frequentes</span>
+                        <h2 class="section-title">Respostas diretas para objeções comuns antes da <span class="accent">negociação</span>.</h2>
+                        <p>Essa seção ajuda a transformar a página em uma peça comercial mais completa para o ramo financeiro.</p>
+                    </div>
+
+                    <div>
+                        <details class="faq-box" open>
+                            <summary><span>Vocês fazem negociação de dívidas e acordos?</span><span>+</span></summary>
+                            <p>Sim. A página foi ajustada para destacar negociação direta, regularização financeira e recuperação estratégica.</p>
+                        </details>
+
+                        <details class="faq-box">
+                            <summary><span>É possível emitir 2ª via de boleto?</span><span>+</span></summary>
+                            <p>Sim. O site agora posiciona essa funcionalidade como uma das áreas principais de atendimento financeiro.</p>
+                        </details>
+
+                        <details class="faq-box">
+                            <summary><span>O atendimento pode ser feito de forma digital?</span><span>+</span></summary>
+                            <p>Sim. O conteúdo foi estruturado para reforçar suporte remoto, orientação validada e clareza nas próximas etapas.</p>
+                        </details>
+
+                        <details class="faq-box">
+                            <summary><span>Esse novo site está mais próximo da referência enviada?</span><span>+</span></summary>
+                            <p>Sim. Mantive a lógica visual de cabeçalho escuro, hero com imagem forte, títulos grandes, blocos institucionais e rodapé robusto, agora no contexto financeiro.</p>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="security section-blue">
+            <div class="container">
+                <div class="security-copy">
+                    <span class="section-kicker">Protocolo de confiança</span>
+                    <h2 class="section-title">Segurança da informação, comunicação clara e <span class="accent">processo controlado</span>.</h2>
+                    <p>
+                        Adicionei uma seção inspirada no bloco final da referência para reforçar confidencialidade, organização do atendimento e percepção de método.
+                    </p>
+                    <div class="security-badges">
+                        <span>SSL validado</span>
+                        <span>Dados protegidos</span>
+                        <span>Processo documentado</span>
+                    </div>
+                </div>
+
+                <div class="security-panel">
+                    <ul>
+                        <li>Validação das informações para reduzir ruído no processo de negociação.</li>
+                        <li>Comunicação objetiva sobre condições, prazos e formalização do acordo.</li>
+                        <li>Apresentação pronta para ampliar confiança logo no primeiro acesso.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta section-light" id="contato">
+            <div class="container">
+                <div class="cta-copy">
+                    <span class="section-kicker">Contato</span>
+                    <h2 class="section-title">O próximo passo é ajustar esse visual com seus <span class="accent">dados reais e canais finais</span>.</h2>
+                    <p>Posso depois trocar textos, contatos, parceiros e links para deixar a página fechada para publicação no ramo financeiro.</p>
+                </div>
+                <a class="btn btn-primary" href="mailto:contato@bulgarellisolucoes.com.br">Solicitar proposta</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="section-dark">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <strong>Atendimento</strong>
+                    <p>Apresentação reformulada com linguagem visual mais forte, institucional e alinhada ao segmento financeiro.</p>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Institucional</h3>
+                    <ul class="footer-links">
+                        <li><a href="#sobre">Sobre nós</a></li>
+                        <li><a href="#processo">Processo</a></li>
+                        <li><a href="#duvidas">Dúvidas</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Serviços</h3>
+                    <ul class="footer-links">
+                        <li><a href="#areas">Negociação direta</a></li>
+                        <li><a href="#areas">2ª via de boletos</a></li>
+                        <li><a href="#areas">Atendimento digital</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Contato</h3>
+                    <ul class="contact-list">
+                        <li>+55 (65) 3027-4000</li>
+                        <li>contato@bulgarellisolucoes.com.br</li>
+                        <li>CNPJ: 01219102000165</li>
+                        <li>RODOVIA IMIGRANTES, S/N</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">2026 Atendimento. Todos os direitos reservados.</div>
         </div>
-      </section>
-    </div>
-  </footer>
+    </footer>
+
+    <a class="whatsapp-float" href="https://wa.me/556530274000" target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M19.11 17.41c-.29-.15-1.73-.85-2-.95-.27-.1-.47-.15-.67.15-.19.29-.77.95-.95 1.15-.17.19-.35.22-.64.07-.29-.15-1.24-.46-2.36-1.47-.87-.78-1.46-1.75-1.63-2.05-.17-.29-.02-.45.13-.6.13-.13.29-.35.44-.52.15-.17.19-.29.29-.49.1-.19.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.57-.48-.49-.67-.5h-.57c-.19 0-.5.07-.76.37-.26.29-1 1-.96 2.43.04 1.43 1.02 2.82 1.16 3.02.15.19 2 3.05 4.94 4.27.7.3 1.25.48 1.68.61.71.22 1.35.19 1.86.12.57-.09 1.73-.71 1.97-1.4.24-.69.24-1.28.17-1.4-.07-.12-.27-.19-.56-.34Z"/>
+      <path d="M27.24 4.75A15.77 15.77 0 0 0 16.04 0C7.2 0 .02 7.18.02 16.02c0 2.82.74 5.57 2.15 7.99L0 32l8.21-2.14a15.95 15.95 0 0 0 7.81 2.01h.01c8.83 0 16.01-7.19 16.01-16.03 0-4.28-1.67-8.3-4.8-11.09Zm-11.2 24.41h-.01a13.3 13.3 0 0 1-6.78-1.86l-.49-.29-4.87 1.27 1.3-4.75-.32-.49a13.22 13.22 0 0 1-2.04-7.02C2.83 8.79 8.81 2.81 16.03 2.81c3.52 0 6.82 1.37 9.31 3.86a13.07 13.07 0 0 1 3.87 9.32c0 7.23-5.98 13.17-13.17 13.17Z"/>
+    </svg>
+    </a>
 </body>
+
 </html>
