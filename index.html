@@ -310,7 +310,7 @@
         .footer-brand strong span {
             color: var(--blue-soft);
         }
-
+        
         .section-light .section-title,
         .section-light .section-intro p,
         .section-light .service-card h3,
@@ -323,11 +323,11 @@
         .section-light .security-panel li {
             color: #000000;
         }
-
+        
         .section-light .section-title .accent {
             color: var(--blue);
         }
-
+        
         .section-light .service-card p,
         .section-light .differential-card p,
         .section-light .timeline-item p,
@@ -541,6 +541,24 @@
             border: 1px solid var(--line);
             background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(249, 245, 235, 0.98));
             box-shadow: var(--shadow);
+        }
+        
+        a.service-card,
+        a.differential-card,
+        a.about-list-link {
+            display: block;
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        a.service-card:hover,
+        a.service-card:focus-visible,
+        a.differential-card:hover,
+        a.differential-card:focus-visible,
+        a.about-list-link:hover,
+        a.about-list-link:focus-visible {
+            transform: translateY(-4px);
+            border-color: rgba(201, 162, 39, 0.42);
+            box-shadow: 0 18px 34px rgba(0, 0, 0, 0.14);
         }
         
         .service-icon,
@@ -1006,23 +1024,23 @@
                 </div>
 
                 <div class="services-grid">
-                    <article class="service-card">
+                    <a class="service-card" href="https://wa.me/5511960281001?text=Ol%C3%A1%2C%20desejo%20um%20atendimento%21" target="_blank" rel="noopener noreferrer">
                         <div class="service-icon">01</div>
                         <h3>Negociação direta</h3>
                         <p>Mediação de acordos com abordagem estratégica para reduzir inadimplência e criar soluções viáveis de regularização.</p>
-                    </article>
+                    </a>
 
-                    <article class="service-card">
+                    <a class="service-card" href="https://wa.me/5511960281001?text=Ol%C3%A1%2C%20desejo%20um%20atendimento%21" target="_blank" rel="noopener noreferrer">
                         <div class="service-icon">02</div>
                         <h3>2ª via e atualização de boletos</h3>
                         <p>Emissão segura de documentos para pagamento com validação dos dados e orientação objetiva ao cliente.</p>
-                    </article>
+                    </a>
 
-                    <article class="service-card">
+                    <a class="service-card" href="https://wa.me/5511960281001?text=Ol%C3%A1%2C%20desejo%20um%20atendimento%21" target="_blank" rel="noopener noreferrer">
                         <div class="service-icon">03</div>
                         <h3>Atendimento digital</h3>
                         <p>Suporte remoto para esclarecer dúvidas, acompanhar negociações e orientar cada etapa do processo.</p>
-                    </article>
+                    </a>
                 </div>
             </div>
         </section>
@@ -1283,8 +1301,6 @@
                 <div>
                     <h3 class="footer-title">Contato</h3>
                     <ul class="contact-list">
-                        <li>+55 (65) 3027-4000</li>
-                        <li>contato@bulgarellisolucoes.com.br</li>
                         <li>CNPJ: 01219102000165</li>
                         <li>RODOVIA IMIGRANTES, S/N</li>
                     </ul>
